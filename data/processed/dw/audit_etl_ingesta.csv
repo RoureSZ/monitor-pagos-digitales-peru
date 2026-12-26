@@ -1,0 +1,11 @@
+archivo|encoding|hdr_fix|series|celdas|validos|nulos_nd|primera_fecha|ultima_fecha|fechas_inv
+01_pagos_inmediatos_alias.csv|cp1252|SI|20|1920|632|1288|2024-01-01|2026-10-01|0
+02_inst_monto_total.csv|cp1252|NO|29|2784|1946|838|2019-01-01|2026-10-01|0
+03_inst_num_total.csv|cp1252|NO|29|2784|1946|838|2019-01-01|2026-10-01|0
+04_cce_transf_inst_total.csv|cp1252|NO|144|13824|5033|8791|2024-01-01|2026-11-01|0
+05_cce_cheques_inst_total.csv|cp1252|NO|144|13824|4970|8854|2024-01-01|2026-11-01|0
+06_adquirentes_segmento.csv|cp1252|NO|54|5184|1836|3348|2024-01-01|2026-10-01|0
+07_tasas_intercambio.csv|cp1252|NO|36|3456|1224|2232|2024-01-01|2026-10-01|0
+08_tasas_descuento.csv|cp1252|NO|72|6912|2448|4464|2024-01-01|2026-10-01|0
+09_medios_cajeros_bvirtual_num_mn.csv|cp1252|NO|12|1152|1001|151|2019-01-01|2026-07-01|0
+10_medios_cajeros_bvirtual_monto_mn.csv|cp1252|NO|12|1152|1008|144|2019-01-01|2026-07-01|0

@@ -1,0 +1,11 @@
+dominio_key|archivo_origen|dominio_codigo|dominio_nombre|categoria_negocio|frecuencia|alcance_temporal|ultimo_mes_publicado|regla_unidad
+1|01_pagos_inmediatos_alias.csv|PAGOS_ALIAS|Pagos Inmediatos con Alias|Billeteras y Pagos Instantáneos|Mensual|2024-01 a 2026-10|2026-10-01|Valor: Millones S/; Número: Millones ops. (verificar etiqueta BCRP)
+2|02_inst_monto_total.csv|INST_MONTO|Instrumentos de Pago - Monto|Panorama Macro de Pagos|Mensual|2019-01 a 2026-10|2026-10-01|Millones S/
+3|03_inst_num_total.csv|INST_NUM|Instrumentos de Pago - Número|Panorama Macro de Pagos|Mensual|2019-01 a 2026-10|2026-10-01|Millones ops.
+4|04_cce_transf_inst_total.csv|CCE_TRANSF|CCE Transferencias por Entidad|Competencia Bancaria (CCE)|Mensual|2024-01 a 2026-11|2026-11-01|Monto: Millones S/; Número: Miles ops.
+5|05_cce_cheques_inst_total.csv|CCE_CHEQUES|CCE Cheques por Entidad|Migración desde Cheques (CCE)|Mensual|2024-01 a 2026-11|2026-11-01|Monto: Millones S/; Número: Miles ops.
+6|06_adquirentes_segmento.csv|ADQUIRENTES|Adquirentes y Facilitadores por Comercio|Ecosistema Comercios|Mensual|2024-01 a 2026-10|2026-10-01|Monto: Millones S/; Número: Miles ops.
+7|07_tasas_intercambio.csv|TASA_INTERC|Tasas de Intercambio|Pricing y Spreads|Mensual|2024-01 a 2026-10|2026-10-01|Porcentaje (%)
+8|08_tasas_descuento.csv|TASA_DESC|Tasas de Descuento (Adq./Fac.)|Pricing y Spreads|Mensual|2024-01 a 2026-10|2026-10-01|Porcentaje (%)
+9|09_medios_cajeros_bvirtual_num_mn.csv|CANALES_NUM_MN|Canales, Cajeros y Banca Virtual (MN) - Número|Migración de Canales (MN)|Mensual|2019-01 a 2026-07 (corte parcial 2025-06)|2026-07-01|Miles ops.
+10|10_medios_cajeros_bvirtual_monto_mn.csv|CANALES_MONTO_MN|Canales, Cajeros y Banca Virtual (MN) - Monto|Migración de Canales (MN)|Mensual|2019-01 a 2026-07 (corte parcial 2025-07)|2026-07-01|Millones S/

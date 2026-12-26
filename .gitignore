@@ -1,0 +1,19 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secretos / configuracion local
+.env
+*.local.*
+
+# Temporales de Office y SO
+~$*
+*.tmp
+Thumbs.db
+desktop.ini
+automation/.env
+automation/logs/
+data/output/*.json
