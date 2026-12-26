@@ -25,7 +25,19 @@ Pipeline ETL automatizado de extremo a extremo que transforma las series públic
 
 ## ⚙️ Arquitectura del pipeline
 
-```
+    [10 CSV BCRP] ─► [1/5] ETL Limpieza (Python)
+                          │
+                          ▼
+                     [2/5] Modelo Dimensional (Esquema Estrella)
+                          │
+                          ▼
+                     [3/5] Carga Transaccional ─► SQL Server (DW_PagosDigitalesPeru) ──► Power BI
+                          │
+                          ▼
+                     [4/5] Snapshot KPIs y Alertas (JSON + audit_etl_corridas)
+                          │
+                          ▼
+                     [5/5] Briefing Ejecutivo Híbrido (Python + Ollama qwen2.5:7b) ─► briefing_ejecutivo.md
 
 | Paso | Script | Qué hace |
 | :---: | :--- | :--- |
@@ -47,16 +59,32 @@ Pipeline ETL automatizado de extremo a extremo que transforma las series públic
 
 ## 🗂️ Estructura del repositorio
 
-```text
-monitor-pagos-digitales-peru/
-├── assets/                   # Capturas de auditoría ETL y esquema estrella
-├── automation/               # Orquestación (.bat), carga SQL, snapshot y briefing IA
-│   ├── .env.example          # Plantilla de variables de entorno
-│   └── run_pipeline.bat      # Ejecutor completo [1/5] → [5/5]
-├── data/
-│   ├── raw/                  # 10 CSV fuente del BCRP
-│   ├── processed/            # Tablas limpias y modelo dimensional (dw/)
-│   └── output/               # Briefing ejecutivo generado (briefing_ejecutivo.md)
-├── notebooks/                # Scripts de inspección, limpieza y modelado dimensional
-├── powerbi/                  # Dashboard conectado a DW_PagosDigitalesPeru (.pbix)
-└── sql/                      # DDL del esquema, vistas KPI y auditoría de corridas
+    monitor-pagos-digitales-peru/
+    ├── assets/                   # Capturas de auditoría ETL y esquema estrella
+    ├── automation/               # Orquestación (.bat), carga SQL, snapshot y briefing IA
+    │   ├── .env.example          # Plantilla de variables de entorno
+    │   └── run_pipeline.bat      # Ejecutor completo [1/5] → [5/5]
+    ├── data/
+    │   ├── raw/                  # 10 CSV fuente del BCRP
+    │   ├── processed/            # Tablas limpias y modelo dimensional (dw/)
+    │   └── output/               # Briefing ejecutivo generado (briefing_ejecutivo.md)
+    ├── notebooks/                # Scripts de inspección, limpieza y modelado dimensional
+    ├── powerbi/                  # Dashboard conectado a DW_PagosDigitalesPeru (.pbix)
+    └── sql/                      # DDL del esquema, vistas KPI y auditoría de corridas
+
+---
+
+## 🚀 Ejecución rápida
+
+1. **Configurar variables de entorno:** copia `automation\.env.example` como `automation\.env` y ajusta tus credenciales de SQL Server y Ollama.
+2. **Preparar Ollama (local):** asegúrate de tener la app abierta y ejecuta `ollama pull qwen2.5:7b`.
+3. **Ejecutar el pipeline completo:** corre `.\automation\run_pipeline.bat` desde la raíz del proyecto.
+4. **Salida:** revisa el reporte generado en `data/output/briefing_ejecutivo.md` y actualiza el dashboard en `powerbi/monitor_pagos_digitales_peru.pbix`.
+
+> 💡 **Automatización:** en Windows el flujo está programado mensualmente (día 15 a las 09:00 AM, a partir del 15/02/2027) mediante el **Programador de tareas** (`run_pipeline.bat`), acorde a la frecuencia de publicación de las series del BCRP.
+
+---
+
+## 👨‍💻 Autor
+
+**Fabrizio Rodas** — [GitHub](https://github.com/RoureSZ)
